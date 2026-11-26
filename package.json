@@ -1,0 +1,18 @@
+{
+  "name": "click-madi-website",
+  "version": "1.0.0",
+  "description": "Official luxury photography & cinematography portfolio website for Click Madi (Visual Production & Event)",
+  "scripts": {
+    "start": "python -m http.server 3000",
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "click-madi",
+    "photography",
+    "cinematography",
+    "wedding-photography",
+    "bangalore"
+  ],
+  "author": "Click Madi",
+  "license": "ISC"
+}

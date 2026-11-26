@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLICK MADI — Visual Production & Event | Contemporary Wedding Cinema & Photography Studio</title>
+  <meta name="description" content="Click Madi is Bangalore's premier contemporary visual production studio specializing in modern wedding cinema, unscripted candid photojournalism, and high-impact visual narratives." />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="CLICK MADI — Visual Production & Event" />
+  <meta property="og:description" content="Modern wedding cinema, unscripted candid photojournalism, and visual production based in Bangalore." />
+  <meta property="og:image" content="assets/click-madi-logo.jpg" />
+  <meta property="og:url" content="https://www.instagram.com/clickmadi" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/click-madi-logo.jpg" />
+
+  <!-- Google Fonts: Syne + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=4.7" />
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Cinematic Brand Intro Reveal (Aperture, Radar Ring, Anamorphic Flare)
+       ========================================================================== -->
+  <div class="brand-intro-splash" id="brandIntroSplash">
+    <div class="intro-anamorphic-flare"></div>
+    <div class="intro-ambient-glow"></div>
+
+    <div class="intro-aperture-stage">
+      <div class="intro-ring-outer"></div>
+      <div class="intro-ring-radar"></div>
+      <div class="intro-ring-inner"></div>
+      <div class="intro-logo-pod">
+        <img src="assets/click-madi-logo.jpg" alt="Click Madi Official Brand Logo" class="intro-logo-core" />
+      </div>
+      <div class="intro-shockwave"></div>
+    </div>
+
+    <div class="intro-text-stage">
+      <div class="intro-letters-wrap">
+        <span class="letter" style="--i: 0">C</span>
+        <span class="letter" style="--i: 1">L</span>
+        <span class="letter" style="--i: 2">I</span>
+        <span class="letter" style="--i: 3">C</span>
+        <span class="letter" style="--i: 4">K</span>
+        <span class="space"></span>
+        <span class="letter accent" style="--i: 5">M</span>
+        <span class="letter accent" style="--i: 6">A</span>
+        <span class="letter accent" style="--i: 7">D</span>
+        <span class="letter accent" style="--i: 8">I</span>
+      </div>
+
+      <div class="intro-subtitle-divider">
+        <span class="divider-line"></span>
+        <span class="divider-text">Visual Production & Event</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <div class="intro-location-tag">Bangalore • Worldwide</div>
+    </div>
+
+    <div class="intro-bottom-control">
+      <div class="intro-progress-track">
+        <div class="intro-progress-glow" id="introProgressFill"></div>
+      </div>
+      <span class="intro-enter-hint">Click anywhere to skip</span>
+    </div>
+  </div>
+
+  <!-- Ambient Glowing Background Mesh -->
+  <div class="ambient-glow-mesh">
+    <div class="mesh-orb-1"></div>
+    <div class="mesh-orb-2"></div>
+  </div>
+
+  <!-- Custom Magnetic Cursor Elements -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Floating Hover Preview Image for Index List -->
+  <div class="floating-preview-card" id="floatingPreviewCard">
+    <img id="floatingPreviewImg" src="" alt="Project Preview" />
+  </div>
+
+  <!-- ==========================================================================
+       Ultra-Clean Luxury Floating Navbar
+       ========================================================================== -->
+  <header class="floating-navbar-wrapper">
+    <nav class="luxury-nav-island">
+      <!-- Brand Logo & Title -->
+      <a href="#hero" class="nav-brand-group">
+        <div class="nav-logo-disc">
+          <img src="assets/click-madi-logo.jpg" alt="Click Madi Logo" />
+        </div>
+        <div class="nav-brand-meta">
+          <span class="nav-brand-title"><span class="brand-word-click">CLICK</span> <span class="brand-word-madi">MADI</span></span>
+          <span class="nav-brand-tagline">Visual Production & Event</span>
+        </div>
+      </a>
+
+      <!-- Clean Navigation Links -->
+      <ul class="nav-menu-links nav-links">
+        <li class="nav-menu-item"><a href="#filmReel">Gallery</a></li>
+        <li class="nav-menu-item"><a href="#exhibition">Portfolio</a></li>
+        <li class="nav-menu-item"><a href="#instagram">Instagram</a></li>
+        <li class="nav-menu-item"><a href="#inquiry">Contact</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="nav-right-actions">
+        <!-- Direct Instagram Gradient Button -->
+        <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer" class="btn-ig-gradient" title="Follow Click Madi on Instagram">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+        </a>
+
+        <!-- Book Shoot CTA -->
+        <a href="#inquiry" class="btn-book-cta">
+          <span>Book Shoot</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <!-- Mobile Drawer Toggle -->
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <a href="#filmReel">Gallery</a>
+    <a href="#exhibition">Portfolio Archive</a>
+    <a href="#instagram">Instagram Showcase</a>
+    <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer" style="color: var(--accent-gold);"><i class="fa-brands fa-instagram"></i> Instagram @clickmadi</a>
+    <a href="#inquiry" style="color: var(--accent-gold-bright);"><i class="fa-solid fa-calendar-check"></i> Book Your Date</a>
+  </div>
+
+  <!-- ==========================================================================
+       Stunning, Visual-First Landing Page / Hero (Indian Wedding Cinema)
+       ========================================================================== -->
+  <section class="modern-landing-hero" id="hero">
+    <!-- Authentic Indian Wedding Media Carousel -->
+    <div class="hero-media-carousel">
+      <div class="hero-carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=2200&q=90');"></div>
+      <div class="hero-carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=2200&q=90');"></div>
+      <div class="hero-carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?auto=format&fit=crop&w=2200&q=90');"></div>
+      <div class="hero-carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=2200&q=90');"></div>
+    </div>
+
+    <!-- Soft Dark Vignette Scrim -->
+    <div class="hero-vignette-scrim"></div>
+
+    <!-- Hero Content Stage (Minimal, Visual-First, Background Unobstructed) -->
+    <div class="hero-content-stage">
+      <div class="hero-live-badge">
+        <span class="badge-live-pulse"></span>
+        <span>Bangalore • Worldwide</span>
+      </div>
+
+      <h1 class="hero-grand-title">
+        WHERE SACRED EMOTIONS <br />
+        <span class="title-gold-gradient">BECOME TIMELESS CINEMA</span>
+      </h1>
+
+      <p class="hero-narrative-sub">
+        Contemporary South Indian wedding cinema & photography in 4K HDR.
+      </p>
+
+      <div class="hero-action-row">
+        <a href="#exhibition" class="btn-hero-primary">
+          <span>Explore Works</span>
+          <i class="fa-solid fa-arrow-down"></i>
+        </a>
+
+        <button class="btn-hero-reel" id="btnHeroReel">
+          <i class="fa-solid fa-play" style="color: var(--accent-gold);"></i>
+          <span>Watch Showreel</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Continuous 35mm Anamorphic Film Reel Strip
+       ========================================================================== -->
+  <section class="film-reel-section" id="filmReel">
+    <div class="film-reel-track">
+      <!-- Film Frame 1 -->
+      <div class="film-frame-card">
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+        <div class="film-frame-media">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" alt="Muhurtham" />
+        </div>
+        <div class="film-stamp-meta">
+          <span>KODAK 500T</span>
+          <span>CLICK MADI • 24A</span>
+          <span>LEELA PALACE</span>
+        </div>
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+      </div>
+
+      <!-- Film Frame 2 -->
+      <div class="film-frame-card">
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+        <div class="film-frame-media">
+          <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Sacred Rituals" />
+        </div>
+        <div class="film-stamp-meta">
+          <span>FUJI ETERNA</span>
+          <span>CLICK MADI • 25A</span>
+          <span>BANGALORE</span>
+        </div>
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+      </div>
+
+      <!-- Film Frame 3 -->
+      <div class="film-frame-card">
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+        <div class="film-frame-media">
+          <img src="https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?auto=format&fit=crop&w=800&q=80" alt="Flower Showers" />
+        </div>
+        <div class="film-stamp-meta">
+          <span>KODAK 500T</span>
+          <span>CLICK MADI • 26A</span>
+          <span>TAMARIND TREE</span>
+        </div>
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+      </div>
+
+      <!-- Film Frame 4 -->
+      <div class="film-frame-card">
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+        <div class="film-frame-media">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Coorg Pre-Wedding" />
+        </div>
+        <div class="film-stamp-meta">
+          <span>EASTMAN 5247</span>
+          <span>CLICK MADI • 27A</span>
+          <span>COORG CINE</span>
+        </div>
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+      </div>
+
+      <!-- Film Frame 5 -->
+      <div class="film-frame-card">
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+        <div class="film-frame-media">
+          <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80" alt="Reception Grandeur" />
+        </div>
+        <div class="film-stamp-meta">
+          <span>KODACHROME</span>
+          <span>CLICK MADI • 28A</span>
+          <span>120FPS SLOW</span>
+        </div>
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+      </div>
+
+      <!-- Duplicate for infinite seamless scroll -->
+      <div class="film-frame-card">
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+        <div class="film-frame-media">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" alt="Muhurtham" />
+        </div>
+        <div class="film-stamp-meta">
+          <span>KODAK 500T</span>
+          <span>CLICK MADI • 24A</span>
+          <span>LEELA PALACE</span>
+        </div>
+        <div class="film-sprockets-row">
+          <span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span><span class="sprocket-hole"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       Curated Works Exhibition Section (Default to Grid View)
+       ========================================================================= -->
+  <section class="section-exhibition" id="exhibition">
+    <div class="container">
+      <div class="exhibition-header">
+        <div class="exhibition-title-wrap">
+          <span class="section-label">Selected Archive</span>
+          <h2>CURATED WORKS</h2>
+        </div>
+
+        <!-- View Switcher -->
+        <div class="view-switcher">
+          <button class="view-btn" data-view="grid">
+            <i class="fa-solid fa-table-cells-large"></i>
+            <span>Grid View</span>
+          </button>
+          <button class="view-btn active" data-view="list">
+            <i class="fa-solid fa-bars"></i>
+            <span>Index List</span>
+          </button>
+        </div>
+      </div>
+
+
+      <!-- Mode 1: Editorial Masonry Grid (DEFAULT VISIBLE) -->
+      <div class="editorial-grid-view" id="editorialGridView">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Mode 2: Interactive Index List -->
+      <div class="index-list-view" id="indexListView">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       Instagram Reels Showcase (Authentic Indian Weddings)
+       ========================================================================= -->
+  <section class="section-instagram" id="instagram">
+    <div class="container">
+      <div class="ig-editorial-header">
+        <div>
+          <span class="section-label">Live Visual Stream</span>
+          <h2>INSTAGRAM <span style="color: var(--accent-gold); display: inline-block;">@CLICKMADI</span></h2>
+        </div>
+
+        <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer" class="btn-modern-pill btn-ig-modern" style="padding: 0.85rem 1.8rem;">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Follow @clickmadi</span>
+        </a>
+      </div>
+
+      <!-- Vertical 9:16 Phone Reels Cards -->
+      <div class="ig-reels-container">
+        <!-- Reel 1: Traditional Bride -->
+        <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer" class="ig-phone-card">
+          <img src="https://images.unsplash.com/photo-1617059063772-34532796cdb5?auto=format&fit=crop&w=600&q=80" alt="Traditional Indian Bride" />
+          <div class="ig-phone-overlay">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <div class="ig-story-ring">
+                <img src="assets/click-madi-logo.jpg" alt="Click Madi" />
+              </div>
+              <span style="font-size: 0.75rem; font-weight: 700;">@clickmadi</span>
+            </div>
+            <div class="ig-reel-play-icon"><i class="fa-solid fa-play"></i></div>
+            <div class="ig-reel-bottom">
+              <span><i class="fa-solid fa-heart" style="color: #ff3366;"></i> 5.2k</span>
+              <span><i class="fa-solid fa-eye"></i> 58.4k</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Reel 2: Muhurtham Silk & Temple -->
+        <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer" class="ig-phone-card">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Muhurtham Silk" />
+          <div class="ig-phone-overlay">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <div class="ig-story-ring">
+                <img src="assets/click-madi-logo.jpg" alt="Click Madi" />
+              </div>
+              <span style="font-size: 0.75rem; font-weight: 700;">@clickmadi</span>
+            </div>
+            <div class="ig-reel-play-icon"><i class="fa-solid fa-play"></i></div>
+            <div class="ig-reel-bottom">
+              <span><i class="fa-solid fa-heart" style="color: #ff3366;"></i> 8.4k</span>
+              <span><i class="fa-solid fa-eye"></i> 96.2k</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Reel 3: Vows & Sacred Fire -->
+        <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer" class="ig-phone-card">
+          <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Sacred Vows" />
+          <div class="ig-phone-overlay">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <div class="ig-story-ring">
+                <img src="assets/click-madi-logo.jpg" alt="Click Madi" />
+              </div>
+              <span style="font-size: 0.75rem; font-weight: 700;">@clickmadi</span>
+            </div>
+            <div class="ig-reel-play-icon"><i class="fa-solid fa-play"></i></div>
+            <div class="ig-reel-bottom">
+              <span><i class="fa-solid fa-heart" style="color: #ff3366;"></i> 6.7k</span>
+              <span><i class="fa-solid fa-eye"></i> 74.1k</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Reel 4: Petal Shower Joy -->
+        <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer" class="ig-phone-card">
+          <img src="https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?auto=format&fit=crop&w=600&q=80" alt="Petals Joy" />
+          <div class="ig-phone-overlay">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <div class="ig-story-ring">
+                <img src="assets/click-madi-logo.jpg" alt="Click Madi" />
+              </div>
+              <span style="font-size: 0.75rem; font-weight: 700;">@clickmadi</span>
+            </div>
+            <div class="ig-reel-play-icon"><i class="fa-solid fa-play"></i></div>
+            <div class="ig-reel-bottom">
+              <span><i class="fa-solid fa-heart" style="color: #ff3366;"></i> 14.8k</span>
+              <span><i class="fa-solid fa-eye"></i> 162k</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Reel 5: Mehendi & Sangeet Celebration -->
+        <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer" class="ig-phone-card">
+          <img src="https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=600&q=80" alt="Mehendi Celebration" />
+          <div class="ig-phone-overlay">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <div class="ig-story-ring">
+                <img src="assets/click-madi-logo.jpg" alt="Click Madi" />
+              </div>
+              <span style="font-size: 0.75rem; font-weight: 700;">@clickmadi</span>
+            </div>
+            <div class="ig-reel-play-icon"><i class="fa-solid fa-play"></i></div>
+            <div class="ig-reel-bottom">
+              <span><i class="fa-solid fa-heart" style="color: #ff3366;"></i> 9.1k</span>
+              <span><i class="fa-solid fa-eye"></i> 88.5k</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Minimalist Underline Inquiry Form
+       ========================================================================= -->
+  <section class="section-inquiry" id="inquiry">
+    <div class="container">
+      <div class="inquiry-grid">
+        <div class="inquiry-meta">
+          <span class="section-label">Initiate Contact</span>
+          <h2>LET'S MAKE IT CINEMATIC</h2>
+          <p>
+            We take on a strictly limited number of commissions each season to ensure our dedicated attention. Tell us about your vision, wedding dates, and locations.
+          </p>
+
+          <div class="inquiry-contact-links">
+            <a href="https://wa.me/919980000000" target="_blank" rel="noopener noreferrer" class="inquiry-link-item">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>+91 99800 00000 (Direct WhatsApp)</span>
+            </a>
+            <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer" class="inquiry-link-item">
+              <i class="fa-brands fa-instagram"></i>
+              <span>instagram.com/clickmadi</span>
+            </a>
+            <div class="inquiry-link-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Nagarbhavi, Bangalore, Karnataka, India</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <form class="minimal-form" id="modernInquiryForm">
+            <div class="form-two-col">
+              <div class="input-field">
+                <input type="text" id="clientName" placeholder=" " required />
+                <label for="clientName">Your Name</label>
+              </div>
+
+              <div class="input-field">
+                <input type="tel" id="clientContact" placeholder=" " required />
+                <label for="clientContact">Phone / WhatsApp</label>
+              </div>
+            </div>
+
+            <div class="form-two-col">
+              <div class="input-field">
+                <input type="date" id="clientDate" placeholder=" " required />
+                <label for="clientDate">Event Date</label>
+              </div>
+
+              <div class="input-field">
+                <input type="text" id="clientVenue" placeholder=" " required />
+                <label for="clientVenue">Venue & City</label>
+              </div>
+            </div>
+
+            <div class="input-field">
+              <textarea id="clientNotes" placeholder=" "></textarea>
+              <label for="clientNotes">Tell Us About Your Celebration (Traditions, Vibe, Ideas)</label>
+            </div>
+
+            <button type="submit" class="btn-modern-pill btn-cta-accent" style="padding: 1.15rem; justify-content: center; font-size: 0.95rem;">
+              <span>Submit & Open WhatsApp</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Modern Footer
+       ========================================================================= -->
+  <footer class="modern-footer">
+    <div class="container">
+      <div class="footer-main-row">
+        <div>
+          <div class="footer-huge-name">CLICK <span>MADI</span></div>
+          <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 340px; line-height: 1.7;">
+            Bangalore's contemporary visual production and wedding cinema collective. Crafting visual heirlooms for generations.
+          </p>
+        </div>
+
+        <div class="footer-nav-col">
+          <h5>Exhibition</h5>
+          <ul>
+            <li><a href="#filmReel">Gallery</a></li>
+            <li><a href="#exhibition">Curated Works</a></li>
+            <li><a href="#instagram">Instagram Showcase</a></li>
+            <li><a href="#inquiry">Book Studio Shoot</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer">Instagram @clickmadi</a></li>
+            <li><a href="https://wa.me/919980000000" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+            <li><a href="tel:+919980000000">Call Studio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h5>Studio Location</h5>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+            Nagarbhavi, Bangalore,<br />
+            Karnataka 560072, India
+          </p>
+          <div style="margin-top: 1rem; color: var(--accent-orange); font-size: 0.8rem; font-weight: 700;">
+            OPEN FOR GLOBAL COMMISSIONS
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 CLICK MADI — VISUAL PRODUCTION & EVENT. ALL RIGHTS RESERVED.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#hero">Privacy</a>
+          <a href="#hero">Terms</a>
+          <a href="https://www.instagram.com/clickmadi" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modern-lightbox" id="modernLightbox">
+    <div class="lightbox-inner-stage">
+      <div class="lightbox-close-icon" id="lightboxCloseBtn"><i class="fa-solid fa-xmark"></i></div>
+      
+      <div class="lightbox-display-img">
+        <img id="lightboxImg" src="" alt="Project Display" />
+      </div>
+
+      <div class="lightbox-sidebar">
+        <div>
+          <span class="section-label" id="lightboxTag">Wedding</span>
+          <h3 id="lightboxTitle" style="font-size: 1.8rem; margin: 0.5rem 0 1rem;">Project Title</h3>
+          <p id="lightboxLoc" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.4rem;"></p>
+          <p id="lightboxGear" style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 1.5rem;"></p>
+          <p id="lightboxStory" style="color: #d1d1d8; font-size: 0.95rem; line-height: 1.7;"></p>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <a id="lightboxWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-modern-pill btn-cta-accent" style="width: 100%; justify-content: center; padding: 0.85rem;">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Inquire for Similar Production</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cinema Reel Video Modal -->
+  <div class="modern-lightbox" id="cinemaVideoModal">
+    <div class="lightbox-inner-stage" style="grid-template-columns: 1fr; max-width: 960px; padding: 1.5rem; background: #000;">
+      <div class="lightbox-close-icon" id="cinemaModalClose"><i class="fa-solid fa-xmark"></i></div>
+      <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-sm);">
+        <iframe id="cinemaIframe" style="position: absolute; top:0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Sticky WhatsApp Action Bar -->
+  <div class="modern-floating-bar">
+    <a href="https://wa.me/919980000000?text=Hello%20Click%20Madi!%20I%20would%20like%20to%20inquire%20about%20your%20visual%20production%20and%20wedding%20cinema%20services." target="_blank" rel="noopener noreferrer" class="floating-action-pill">
+      <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
+      <span>Chat on WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- App Script -->
+  <script src="js/app.js?v=4.7"></script>
+</body>
+</html>
