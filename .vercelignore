@@ -1,0 +1,7 @@
+node_modules
+.git
+.gitignore
+.vercel
+package.json
+package-lock.json
+*.log

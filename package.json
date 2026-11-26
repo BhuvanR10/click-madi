@@ -14,5 +14,9 @@
     "bangalore"
   ],
   "author": "Click Madi",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "surge": "^0.58.0",
+    "vercel": "^67.0.0"
+  }
 }
