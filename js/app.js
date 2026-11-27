@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Click Madi - Visual Production & Event
+   Click Madi - Visual Production & Events
    Ultra-Luxury Studio Engine
    ========================================================================== */
 
@@ -421,7 +421,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (lightboxWaBtn) {
       const waText = encodeURIComponent(`Hello Click Madi! I was exploring your editorial portfolio and loved "${item.title}" (${item.location}). I would like to inquire about similar visual production for my event!`);
-      lightboxWaBtn.href = `https://wa.me/919980000000?text=${waText}`;
+      lightboxWaBtn.href = `https://wa.me/917760528405?text=${waText}`;
     }
 
     modernLightbox.classList.add('active');
@@ -500,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const queryMsg = `✨ *Inquiry for Click Madi Studio* ✨\n\n• Name: ${name}\n• Phone: ${contact}\n• Date: ${date}\n• Venue: ${venue}\n• Notes: ${notes}\n\nLooking forward to checking availability!`;
 
-      window.open(`https://wa.me/919980000000?text=${encodeURIComponent(queryMsg)}`, '_blank');
+      window.open(`https://wa.me/917760528405?text=${encodeURIComponent(queryMsg)}`, '_blank');
     });
   }
 
