@@ -210,7 +210,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function replayIntro() {
     const splash = document.getElementById('brandIntroSplash');
     if (!splash) return;
-    if (introTimer) clearTimeout(introTimer);
+    if (introTimer) {
+      clearTimeout(introTimer);
+      introTimer = null;
+    }
 
     const hero = document.getElementById('hero');
     if (hero) hero.classList.remove('landing-reveal-active');
@@ -220,55 +223,32 @@ document.addEventListener('DOMContentLoaded', () => {
     splash.classList.remove('fade-out');
     splash.style.display = 'flex';
 
-    const freshProgress = splash.querySelector('#introProgressFill');
-    if (freshProgress) {
-      freshProgress.style.width = '0%';
-      setTimeout(() => {
-        freshProgress.style.width = '100%';
-      }, 50);
-    }
-
     const freshSnap = splash.querySelector('#introSnapBtn');
     if (freshSnap) {
       freshSnap.onclick = (e) => {
         e.stopPropagation();
-        if (introTimer) clearTimeout(introTimer);
         dismissIntro();
       };
     }
 
-    // Auto dismiss with camera flash after distinct hold time (~2.6s total)
-    introTimer = setTimeout(dismissIntro, 2600);
-
-    // Re-bind click to skip immediately with flash
+    // Wait on screen until user clicks/taps anywhere
     splash.onclick = () => {
-      if (introTimer) clearTimeout(introTimer);
       dismissIntro();
     };
   }
 
-  // Initial auto run on page load
+  // Initial run on page load - pauses until user clicks/taps on screen
   if (introSplash) {
-    const initialProgress = introSplash.querySelector('#introProgressFill');
-    if (initialProgress) {
-      setTimeout(() => {
-        initialProgress.style.width = '100%';
-      }, 50);
-    }
-
     const snapBtn = introSplash.querySelector('#introSnapBtn');
     if (snapBtn) {
       snapBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (introTimer) clearTimeout(introTimer);
         dismissIntro();
       });
     }
 
-    introTimer = setTimeout(dismissIntro, 2600);
-
+    // Clicking anywhere on screen triggers camera flash with sound and reveals landing page
     introSplash.addEventListener('click', () => {
-      if (introTimer) clearTimeout(introTimer);
       dismissIntro();
     });
   }
