@@ -9,44 +9,138 @@ document.addEventListener('DOMContentLoaded', () => {
   const introSplash = document.getElementById('brandIntroSplash');
   const introInitialHTML = introSplash ? introSplash.innerHTML : '';
 
-  // Realistic synthesized dual-stage camera shutter sound via Web Audio API
-  function playCameraShutter() {
-    try {
+  // Audio Context Manager (Unlocks smoothly on first user touch/click for browser autoplay policy)
+  let sharedAudioCtx = null;
+  function getAudioContext() {
+    if (!sharedAudioCtx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
+      if (AudioCtx) sharedAudioCtx = new AudioCtx();
+    }
+    if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+      sharedAudioCtx.resume();
+    }
+    return sharedAudioCtx;
+  }
+
+  // Pre-warm audio context on any user interaction
+  ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'click'].forEach(evt => {
+    window.addEventListener(evt, () => {
+      getAudioContext();
+    }, { once: false, passive: true });
+  });
+
+  // ==========================================================================
+  // Ultra-Realistic Studio Camera Shutter + Xenon Strobe Flash Audio Engine
+  // Layer 1: High-voltage Xenon arc ionization crack ("POP") & air displacement
+  // Layer 2: Mechanical reflex mirror slap & front curtain release ("Ka-")
+  // Layer 3: Rear curtain snap & aperture blade lock ("-chick" at +48ms)
+  // Layer 4: Iconic studio flash capacitor recharge whine ("zz-eeeeee...")
+  // ==========================================================================
+  function playRealisticCameraFlashSound() {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
       if (ctx.state === 'suspended') {
         ctx.resume();
       }
       const now = ctx.currentTime;
 
-      // Stage 1: Mirror flip & front curtain actuation
-      const osc1 = ctx.createOscillator();
-      const gain1 = ctx.createGain();
-      osc1.type = 'triangle';
-      osc1.frequency.setValueAtTime(750, now);
-      osc1.frequency.exponentialRampToValueAtTime(110, now + 0.045);
-      gain1.gain.setValueAtTime(0.3, now);
-      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-      osc1.connect(gain1);
-      gain1.connect(ctx.destination);
-      osc1.start(now);
-      osc1.stop(now + 0.045);
+      // Noise buffer for mechanical shutter grit & xenon arc discharge
+      const noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.18), ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < noiseBuffer.length; i++) {
+        output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.025));
+      }
 
-      // Stage 2: Rear curtain snap & aperture blade lock (60ms later)
-      const osc2 = ctx.createOscillator();
-      const gain2 = ctx.createGain();
-      osc2.type = 'sine';
-      osc2.frequency.setValueAtTime(420, now + 0.06);
-      osc2.frequency.exponentialRampToValueAtTime(70, now + 0.12);
-      gain2.gain.setValueAtTime(0.25, now + 0.06);
-      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-      osc2.connect(gain2);
-      gain2.connect(ctx.destination);
-      osc2.start(now + 0.06);
-      osc2.stop(now + 0.12);
+      // --- Layer 1: Xenon Strobe Discharge Arc "POP" ---
+      const flashNoise = ctx.createBufferSource();
+      flashNoise.buffer = noiseBuffer;
+      const flashFilter = ctx.createBiquadFilter();
+      flashFilter.type = 'bandpass';
+      flashFilter.frequency.setValueAtTime(1600, now);
+      flashFilter.Q.setValueAtTime(2.2, now);
+      const flashGain = ctx.createGain();
+      flashGain.gain.setValueAtTime(0.85, now);
+      flashGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+      flashNoise.connect(flashFilter);
+      flashFilter.connect(flashGain);
+      flashGain.connect(ctx.destination);
+      flashNoise.start(now);
+      flashNoise.stop(now + 0.035);
+
+      // Low thump of the air pressure displacement from flash arc
+      const thumpOsc = ctx.createOscillator();
+      const thumpGain = ctx.createGain();
+      thumpOsc.type = 'sine';
+      thumpOsc.frequency.setValueAtTime(140, now);
+      thumpOsc.frequency.exponentialRampToValueAtTime(32, now + 0.045);
+      thumpGain.gain.setValueAtTime(0.55, now);
+      thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      thumpOsc.connect(thumpGain);
+      thumpGain.connect(ctx.destination);
+      thumpOsc.start(now);
+      thumpOsc.stop(now + 0.05);
+
+      // --- Layer 2: Mechanical Reflex Mirror Slap & Front Curtain ("Ka-") ---
+      const mirrorOsc = ctx.createOscillator();
+      const mirrorGain = ctx.createGain();
+      mirrorOsc.type = 'triangle';
+      mirrorOsc.frequency.setValueAtTime(880, now);
+      mirrorOsc.frequency.exponentialRampToValueAtTime(160, now + 0.04);
+      mirrorGain.gain.setValueAtTime(0.45, now);
+      mirrorGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      mirrorOsc.connect(mirrorGain);
+      mirrorGain.connect(ctx.destination);
+      mirrorOsc.start(now);
+      mirrorOsc.stop(now + 0.048);
+
+      // --- Layer 3: Rear Curtain Snap & Metal Latch ("-chick" at +48ms) ---
+      const curtainTime = now + 0.048;
+      const curtainOsc = ctx.createOscillator();
+      const curtainGain = ctx.createGain();
+      curtainOsc.type = 'sine';
+      curtainOsc.frequency.setValueAtTime(560, curtainTime);
+      curtainOsc.frequency.exponentialRampToValueAtTime(90, curtainTime + 0.05);
+      curtainGain.gain.setValueAtTime(0.4, curtainTime);
+      curtainGain.gain.exponentialRampToValueAtTime(0.001, curtainTime + 0.05);
+      curtainOsc.connect(curtainGain);
+      curtainGain.connect(ctx.destination);
+      curtainOsc.start(curtainTime);
+      curtainOsc.stop(curtainTime + 0.055);
+
+      // Mechanical metal click for curtain closure
+      const latchNoise = ctx.createBufferSource();
+      latchNoise.buffer = noiseBuffer;
+      const latchFilter = ctx.createBiquadFilter();
+      latchFilter.type = 'bandpass';
+      latchFilter.frequency.setValueAtTime(3200, curtainTime);
+      latchFilter.Q.setValueAtTime(3.8, curtainTime);
+      const latchGain = ctx.createGain();
+      latchGain.gain.setValueAtTime(0.35, curtainTime);
+      latchGain.gain.exponentialRampToValueAtTime(0.001, curtainTime + 0.038);
+      latchNoise.connect(latchFilter);
+      latchFilter.connect(latchGain);
+      latchGain.connect(ctx.destination);
+      latchNoise.start(curtainTime);
+      latchNoise.stop(curtainTime + 0.045);
+
+      // --- Layer 4: Iconic Studio Strobe Capacitor Recharge Whine ("zz-eeeeee...") ---
+      const whineTime = now + 0.10;
+      const whineOsc = ctx.createOscillator();
+      const whineGain = ctx.createGain();
+      whineOsc.type = 'sine';
+      whineOsc.frequency.setValueAtTime(3400, whineTime);
+      whineOsc.frequency.exponentialRampToValueAtTime(9800, whineTime + 0.65);
+      whineGain.gain.setValueAtTime(0.001, whineTime);
+      whineGain.gain.linearRampToValueAtTime(0.075, whineTime + 0.09);
+      whineGain.gain.exponentialRampToValueAtTime(0.0005, whineTime + 0.65);
+      whineOsc.connect(whineGain);
+      whineGain.connect(ctx.destination);
+      whineOsc.start(whineTime);
+      whineOsc.stop(whineTime + 0.68);
+
     } catch (e) {
-      // Audio autoplay policy fallback
+      // Audio autoplay fallback
     }
   }
 
@@ -66,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const splash = document.getElementById('brandIntroSplash');
     if (!splash || splash.classList.contains('fade-out')) return;
 
-    // 1. Fire realistic camera shutter sound
-    playCameraShutter();
+    // 1. Fire realistic camera shutter + xenon flash sound
+    playRealisticCameraFlashSound();
 
     // 2. Fire high-impact camera flash effect
     triggerCameraFlash();
