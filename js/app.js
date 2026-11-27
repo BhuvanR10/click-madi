@@ -144,8 +144,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Camera Flash Transition Controller
+  // Camera Flash Audio & Transition Controller
   const cameraFlash = document.getElementById('cameraFlash');
+  const flashAudio = document.getElementById('cameraFlashAudio');
+
+  function playFlashSound() {
+    let played = false;
+    if (flashAudio) {
+      try {
+        flashAudio.currentTime = 0;
+        const p = flashAudio.play();
+        if (p !== undefined) {
+          p.then(() => {
+            played = true;
+          }).catch(() => {
+            // Autoplay policy fallback to Web Audio synth
+            playRealisticCameraFlashSound();
+          });
+        }
+      } catch (e) {
+        playRealisticCameraFlashSound();
+      }
+    } else {
+      playRealisticCameraFlashSound();
+    }
+  }
 
   function triggerCameraFlash() {
     if (!cameraFlash) return;
@@ -160,8 +183,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const splash = document.getElementById('brandIntroSplash');
     if (!splash || splash.classList.contains('fade-out')) return;
 
-    // 1. Fire realistic camera shutter + xenon flash sound
-    playRealisticCameraFlashSound();
+    // 1. Fire studio camera shutter + flash sound (HTML5 audio + Web Audio fallback)
+    playFlashSound();
 
     // 2. Fire high-impact camera flash effect
     triggerCameraFlash();
@@ -205,6 +228,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 50);
     }
 
+    const freshSnap = splash.querySelector('#introSnapBtn');
+    if (freshSnap) {
+      freshSnap.onclick = (e) => {
+        e.stopPropagation();
+        if (introTimer) clearTimeout(introTimer);
+        dismissIntro();
+      };
+    }
+
     // Auto dismiss with camera flash after distinct hold time (~2.6s total)
     introTimer = setTimeout(dismissIntro, 2600);
 
@@ -223,6 +255,16 @@ document.addEventListener('DOMContentLoaded', () => {
         initialProgress.style.width = '100%';
       }, 50);
     }
+
+    const snapBtn = introSplash.querySelector('#introSnapBtn');
+    if (snapBtn) {
+      snapBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (introTimer) clearTimeout(introTimer);
+        dismissIntro();
+      });
+    }
+
     introTimer = setTimeout(dismissIntro, 2600);
 
     introSplash.addEventListener('click', () => {
