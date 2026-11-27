@@ -50,27 +50,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Camera Flash Transition Controller
+  const cameraFlash = document.getElementById('cameraFlash');
+
+  function triggerCameraFlash() {
+    if (!cameraFlash) return;
+    cameraFlash.classList.remove('flash-active');
+    void cameraFlash.offsetWidth; // Force reflow
+    cameraFlash.classList.add('flash-active');
+  }
+
   let introTimer = null;
 
   function dismissIntro() {
     const splash = document.getElementById('brandIntroSplash');
     if (!splash || splash.classList.contains('fade-out')) return;
 
-    // Trigger the logo zoom-into-screen transition
-    splash.classList.add('fade-out');
-
-    // Trigger landing page lens entrance as logo zooms through
-    const hero = document.getElementById('hero');
-    if (hero) {
-      hero.classList.remove('landing-reveal-active');
-      void hero.offsetWidth; // Force reflow
-      hero.classList.add('landing-reveal-active');
-    }
-
+    // 1. Fire realistic camera shutter sound
     playCameraShutter();
+
+    // 2. Fire high-impact camera flash effect
+    triggerCameraFlash();
+
+    // 3. Right as the flash bursts (at 45ms), fade out intro splash and reveal landing page
+    setTimeout(() => {
+      splash.classList.add('fade-out');
+
+      const hero = document.getElementById('hero');
+      if (hero) {
+        hero.classList.remove('landing-reveal-active');
+        void hero.offsetWidth; // Force reflow
+        hero.classList.add('landing-reveal-active');
+      }
+    }, 45);
+
+    // 4. Hide intro splash completely after flash dissolves
     setTimeout(() => {
       splash.style.display = 'none';
-    }, 950);
+    }, 700);
   }
 
   function replayIntro() {
@@ -94,13 +111,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 50);
     }
 
-    // Play shutter actuation sound when zoom snaps crisply into focus on screen
-    setTimeout(playCameraShutter, 950);
-
-    // Auto dismiss after distinct hold time (~2.6s total) to zoom through into landing page
+    // Auto dismiss with camera flash after distinct hold time (~2.6s total)
     introTimer = setTimeout(dismissIntro, 2600);
 
-    // Re-bind click to skip immediately
+    // Re-bind click to skip immediately with flash
     splash.onclick = () => {
       if (introTimer) clearTimeout(introTimer);
       dismissIntro();
@@ -115,8 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
         initialProgress.style.width = '100%';
       }, 50);
     }
-    // Snap sound when entrance zoom locks onto screen
-    setTimeout(playCameraShutter, 950);
     introTimer = setTimeout(dismissIntro, 2600);
 
     introSplash.addEventListener('click', () => {

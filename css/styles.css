@@ -79,6 +79,50 @@ h1, h2, h3, h4, h5, h6, p, span, a {
 }
 
 /* ==========================================================================
+   Smooth Camera Flash Transition Effect
+   ========================================================================== */
+.camera-flash-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #ffffff 15%, #fffcf5 55%, rgba(250, 243, 230, 0.98) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10000000;
+  will-change: opacity, filter;
+}
+
+.camera-flash-overlay.flash-active {
+  animation: cameraFlashBurst 0.9s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+@keyframes cameraFlashBurst {
+  0% {
+    opacity: 0;
+    filter: brightness(1);
+  }
+  6% {
+    opacity: 1;
+    filter: brightness(1.7);
+  }
+  16% {
+    opacity: 0.96;
+  }
+  45% {
+    opacity: 0.45;
+    filter: brightness(1.15);
+  }
+  75% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
+    filter: brightness(1);
+  }
+}
+
+/* ==========================================================================
    Editorial Cinema Logo Intro Experience (No Sci-Fi / AI Trope Gimmicks)
    ========================================================================== */
 .brand-intro-splash {
@@ -90,7 +134,7 @@ h1, h2, h3, h4, h5, h6, p, span, a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.85s cubic-bezier(0.7, 0, 0.25, 1), transform 0.85s cubic-bezier(0.7, 0, 0.25, 1);
+  transition: opacity 0.55s ease-out;
   pointer-events: all;
   overflow: hidden;
   perspective: 1400px;
@@ -98,23 +142,22 @@ h1, h2, h3, h4, h5, h6, p, span, a {
 
 .brand-intro-splash.fade-out {
   opacity: 0;
-  transform: scale(1.15);
   pointer-events: none;
-  transition: opacity 0.85s cubic-bezier(0.7, 0, 0.25, 1), transform 0.85s cubic-bezier(0.7, 0, 0.25, 1);
+  transition: opacity 0.55s ease-out;
 }
 
-/* Phase 2: Logo Stage zooms cleanly through */
+/* Phase 2: Logo Stage zooms cleanly through during flash */
 .brand-intro-splash.fade-out .intro-aperture-stage {
-  transform: scale(32) translateZ(260px);
+  transform: scale(1.4);
   opacity: 0;
-  filter: blur(12px);
-  transition: transform 0.85s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.75s ease, filter 0.75s ease;
+  filter: blur(8px);
+  transition: transform 0.55s ease-out, opacity 0.45s ease-out, filter 0.45s ease;
 }
 
 .brand-intro-splash.fade-out .intro-text-stage,
 .brand-intro-splash.fade-out .intro-bottom-control {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(15px);
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
@@ -745,22 +788,23 @@ button {
   will-change: transform, filter;
 }
 
-/* Cinematic Lens Reveal when Logo Zooms through into the landing page */
+/* Cinematic Exposure Reveal when Camera Flash dissipates into the landing page */
 .modern-landing-hero.landing-reveal-active {
-  animation: heroLensEntrance 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: heroFlashDissolve 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes heroLensEntrance {
+@keyframes heroFlashDissolve {
   0% {
-    transform: scale(1.18);
-    filter: blur(14px) brightness(1.5);
+    transform: scale(1.04);
+    filter: brightness(1.7) contrast(1.1);
+  }
+  30% {
+    filter: brightness(1.3) contrast(1.05);
   }
   100% {
     transform: scale(1);
-    filter: blur(0px) brightness(1);
+    filter: brightness(1) contrast(1);
   }
-}
-  overflow: hidden;
 }
 
 .hero-media-carousel {
