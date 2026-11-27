@@ -379,16 +379,11 @@ document.addEventListener('DOMContentLoaded', () => {
   renderExhibition();
 
 
-  // View Switcher: Laptop defaults to Index List, Mobile interface defaults to Grid View
-  const viewBtns = document.querySelectorAll('.view-btn');
-  let userManuallyToggledView = false;
-
-  function setExhibitionMode(mode) {
-    viewBtns.forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-view') === mode);
-    });
-
-    if (mode === 'grid') {
+  // Curated Works Responsive Presentation:
+  // Mobile interface (<= 768px): strictly Grid View (in 2 columns)
+  // Laptop / Desktop interface (> 768px): strictly Index List (with interactive floating hover preview)
+  function applyResponsiveExhibitionView() {
+    if (window.innerWidth <= 768) {
       if (editorialGridView) editorialGridView.style.display = 'grid';
       if (indexListView) indexListView.style.display = 'none';
       if (floatingPreview) floatingPreview.classList.remove('visible');
@@ -398,26 +393,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function applyResponsiveDefaultView() {
-    if (userManuallyToggledView) return; // Retain explicit user click
-    if (window.innerWidth > 768) {
-      setExhibitionMode('list');
-    } else {
-      setExhibitionMode('grid');
-    }
-  }
-
-  // Initial setup on load & responsive listener
-  applyResponsiveDefaultView();
-  window.addEventListener('resize', applyResponsiveDefaultView);
-
-  viewBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      userManuallyToggledView = true;
-      const mode = btn.getAttribute('data-view');
-      setExhibitionMode(mode);
-    });
-  });
+  // Initial setup on load & responsive resize listener
+  applyResponsiveExhibitionView();
+  window.addEventListener('resize', applyResponsiveExhibitionView);
 
   // 8. Modern Lightbox Modal
   const modernLightbox = document.getElementById('modernLightbox');

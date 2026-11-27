@@ -1190,12 +1190,7 @@ button {
 }
 
 .view-switcher {
-  display: flex;
-  align-items: center;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-full);
-  padding: 3px;
+  display: none !important;
 }
 
 .view-btn {
@@ -1339,7 +1334,20 @@ button {
   color: var(--text-secondary);
 }
 
-/* Mode 2: Index List View (Default on Laptop / Desktop) */
+/* Mode 2: Index List View (Exclusively on Laptop / Desktop) */
+@media (min-width: 769px) {
+  .editorial-grid-view {
+    display: none !important;
+  }
+  .index-list-view {
+    display: flex !important;
+    flex-direction: column;
+  }
+  .view-switcher {
+    display: none !important;
+  }
+}
+
 .index-list-view {
   display: flex;
   flex-direction: column;
@@ -2391,13 +2399,14 @@ button {
     gap: 0.65rem;
   }
 
-  /* Mobile Interface: Default to Grid View in 2 Columns */
+  /* Mobile Interface: Strictly Grid View in 2 Columns */
   .editorial-grid-view {
-    display: grid;
+    display: grid !important;
     grid-template-columns: repeat(2, 1fr);
     gap: 0.75rem;
   }
-  .index-list-view { display: none; }
+  .index-list-view { display: none !important; }
+  .view-switcher { display: none !important; }
   .grid-card.span-7, .grid-card.span-5, .grid-card.span-4, .grid-card.span-8, .grid-card.span-6 {
     grid-column: span 1;
   }
